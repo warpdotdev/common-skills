@@ -249,6 +249,47 @@ class ClaudeSessionTests(unittest.TestCase):
 
 
 class PiSessionTests(unittest.TestCase):
+    def test_parses_bash_executions_and_failure_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "session.jsonl"
+            command = "apply_patch .agents/skills/update-skill/SKILL.md"
+            write_jsonl(path, [
+                {"type": "session", "id": "bash-session", "cwd": "/tmp/repo"},
+                {"type": "message", "message": {
+                    "role": "assistant",
+                    "content": [{"type": "text", "text": "Checking the result."}],
+                }},
+                {"type": "message", "message": {
+                    "role": "bashExecution",
+                    "command": command,
+                    "output": "No matching text",
+                    "exitCode": 1,
+                }},
+                {"type": "message", "message": {
+                    "role": "bashExecution",
+                    "command": command,
+                    "output": "Interrupted",
+                    "cancelled": True,
+                }},
+                {"type": "message", "message": {
+                    "role": "bashExecution",
+                    "command": "printf finished",
+                    "output": "finished",
+                    "exitCode": 0,
+                }},
+            ])
+
+            _, stats, entries, skills = parse_pi_session(path, {"update-skill"}, False)
+
+            self.assertEqual(stats["assistant_turns"], 1)
+            self.assertEqual(stats["tool_calls"], 3)
+            self.assertEqual(stats["repeated_tool_calls"], 1)
+            self.assertEqual(stats["error_outputs"], 2)
+            self.assertTrue(stats["has_code_edits"])
+            self.assertEqual(skills, ["update-skill"])
+            self.assertIn(("tool:bash", command), entries)
+            self.assertIn(("output", "finished"), entries)
+
     def test_parses_messages_tools_skills_and_stats(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "2026-08-20T10-00-00-000Z_session-1.jsonl"

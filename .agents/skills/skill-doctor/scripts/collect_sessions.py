@@ -1154,6 +1154,30 @@ def parse_pi_session(path: Path, skill_names, include_subagents: bool):
         content = message.get("content")
         blocks = content if isinstance(content, list) else [{"type": "text", "text": content}]
 
+        if role == "bashExecution":
+            command = message.get("command") or ""
+            output = message.get("output") or ""
+            if not isinstance(command, str) or not isinstance(output, str):
+                continue
+            stats["tool_calls"] += 1
+            key = hashlib.sha1(("bash" + command).encode()).hexdigest()
+            seen_calls[key] = seen_calls.get(key, 0) + 1
+            if seen_calls[key] > 1:
+                stats["repeated_tool_calls"] += 1
+            skills_used.update(detect_skill_candidates(command))
+            has_code_edit_hint = has_code_edit_hint or any(
+                hint in command for hint in CODE_EDIT_HINTS
+            )
+            entries.append(("tool:bash", truncate(command, MAX_TOOL_CHARS)))
+            low = output[:2000].lower()
+            exit_code = message.get("exitCode")
+            if message.get("cancelled") or (exit_code is not None and exit_code != 0) or (
+                "error" in low or "failed" in low or "traceback" in low
+            ):
+                stats["error_outputs"] += 1
+            entries.append(("output", truncate(output, MAX_TOOL_CHARS)))
+            continue
+
         if role == "toolResult":
             message_error = bool(message.get("isError"))
             for block in blocks:
