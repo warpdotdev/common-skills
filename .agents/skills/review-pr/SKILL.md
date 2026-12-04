@@ -30,9 +30,15 @@ Review the current pull request and write the output to `review.json`.
 
 ## Repository-specific guidance
 
-Before reviewing, actively check whether the consuming repository ships a companion `review-pr-local` skill that specializes this one for its own conventions: if the prompt names one, read it there; otherwise look for one in the repository itself (for example, at `.agents/skills/review-pr-local/SKILL.md`, though a repository may place or name its specialization differently). If a companion exists, read it and apply its guidance as part of this review. If none turns up either way, rely on the core contract alone.
+Before reviewing, read the consuming repository's `AGENTS.md` and actively check whether it ships a companion `review-pr-local` skill that specializes this one for its own conventions: if the prompt names one, read it there; otherwise look for one in the repository itself (for example, at `.agents/skills/review-pr-local/SKILL.md`, though a repository may place or name its specialization differently). Apply any companion and the docs-specific path below when relevant. Otherwise use the core contract with the repository's applicable rules.
 
 The companion is expected to specialize this skill's commenting and testing guidance with the repository's own conventions. It may never change the output JSON schema, the severity labels, the safety rules, the evidence rules, the suggestion-block constraints, or the diff-line-annotation contract described elsewhere in this skill.
+
+### Warp documentation reviews
+
+When reviewing public documentation in `warpdotdev/docs`, read the target checkout's `.agents/skills/review-docs-pr/SKILL.md`, `.agents/references/doc-quality-policy.md`, and `.agents/references/compliance-claims-policy.md`; do not require the specialist to be named `review-pr-local`. Apply its docs-specific criteria for technical accuracy, shipped availability and rollout, compliance approval, positioning, links, risk and `VERIFY` accounting, reader understanding, and usability validation. If required guidance or verification evidence is unavailable, report the limitation rather than approving by default.
+
+Use the specialist's review criteria, not its output or publishing workflow. Keep this skill's `verdict`, `body`, and `comments` schema, annotated-diff locations, severity labels, validator, and no-posting boundary. Put the editorial verdict, usability evidence, and limitations in top-level `body`. A docs critical or important finding requires `REJECT`. If the dedicated docs workflow requires a separate signal or publication step, record that handoff as pending; this artifact alone does not establish completion of that workflow.
 
 ## Diff Line Annotations
 

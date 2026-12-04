@@ -14,6 +14,14 @@ reviewer needs, serve the reviewer.
 
 `create-pr` covers the mechanics of opening the PR. This skill covers what goes in the body.
 
+## Repository requirements
+
+Before drafting, read the target repository's `AGENTS.md`, contribution guidance, and PR-body requirements, not only its template. When refreshing an existing PR, fetch its current body first and preserve required sections, evidence, and managed artifact content.
+
+For `warpdotdev/docs`, read the checkout's `.agents/skills/create_pr/SKILL.md`, `.agents/references/doc-quality-policy.md`, and `.agents/references/compliance-claims-policy.md`. Preserve the required documentation-risk and unverified-claims sections, plus the content design plan and usability validation record when applicable, even if no template lists them. Follow the policy's scope rules rather than adding every content section to a tooling-only PR. If required guidance is missing, pause the description update and report the gap.
+
+Keep validation evidence tied to the candidate it actually tested. Mark stale or pending checks explicitly; refreshing prose does not establish that checks ran. Keep private source excerpts and rollout details out of public PR text. These repository requirements take precedence over the fallback structure and cutting advice below.
+
 ## 1. Collect the facts before drafting
 
 Usually you did the work and already know most of this. When you are describing a branch
@@ -62,7 +70,7 @@ Check the repository for a PR template. Where there are several, pick the one ma
 the change. Templates differ per repository, so check every time rather than reusing the
 shape from your last PR.
 
-**The template's own instructions outrank this skill.** A template that says "remove this
+**Subject to repository governance, the template's own instructions outrank this skill.** A template that says "remove this
 section if it is not relevant" is telling you what this repository's reviewers want.
 Follow it. The guidance below applies where the template is silent.
 
@@ -82,8 +90,8 @@ Follow it. The guidance below applies where the template is silent.
   in place is silently ignored. Confirm against the parser or a merged PR.
 - Instructional HTML comments can go once you have answered them.
 
-When no template exists, use this shape, which is the same shape a template would give
-you:
+When no template exists, retain the repository's required sections and use this shape
+for the remaining content:
 
 1. The opening paragraph from step 3, with no heading above it. It carries both what and
    why, so there is no separate `Why` section.
@@ -92,7 +100,8 @@ you:
 4. `## Validation`
 
 This shape collapses on a small change. A heading over a single line is the same ceremony
-step 4 warns about, so drop any section that would hold one and let the opening carry it.
+step 4 warns about, so drop optional sections that would hold one and let the opening carry it.
+Do not remove required sections, evidence, or managed artifact content to meet a length target.
 
 ## 3. Write the body
 
@@ -274,5 +283,6 @@ costs credibility.
 is correct." A competent reviewer already does this, and it displaces the specific
 pointers only you can give.
 
-**Leaving a stale description.** After a rework or a force-push, rewrite the body to
-describe the current branch. Do not append a revision log to the bottom.
+**Leaving a stale description.** After a rework or a force-push, update the body to
+describe the current branch while preserving required sections and managed artifacts.
+Do not append a revision log to the bottom.

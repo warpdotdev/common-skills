@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Create a pull request in the warp repository for the current branch. Use when the user mentions opening a PR, creating a pull request, submitting changes for review, or preparing code for merge.
+description: Create a pull request in the warp repository for the current branch. Use when the user mentions opening a PR, creating a pull request, submitting changes for review, or preparing code for merge. For warpdotdev/docs, hand off to that checkout's create_pr skill before applying the client-specific workflow.
 ---
 
 # create-pr
@@ -8,6 +8,14 @@ description: Create a pull request in the warp repository for the current branch
 ## Overview
 
 This guide covers best practices for creating pull requests in the warp repository, including merging master, validating changes efficiently, linking Linear tasks, ensuring appropriate test coverage, and structuring your PR for effective review.
+
+## Check the repository first
+
+Identify the target repository and PR base from its remote and PR metadata before running the checklist. Read its `AGENTS.md` and applicable contribution guidance.
+
+For `warpdotdev/docs`, read and follow the target checkout's `.agents/skills/create_pr/SKILL.md` and `.agents/references/doc-quality-policy.md` instead of the client-specific checklist below. That path owns docs validation, required PR evidence and labels, reviewer selection, and finalization. If required guidance is missing, pause PR creation or updates and report the gap.
+
+Do not merge `origin/master` or apply Rust checks, client templates, or client integration-test requirements to a docs PR. For other repositories, use their local PR workflow and actual base branch rather than assuming these client instructions apply.
 
 ## Related Skills
 
