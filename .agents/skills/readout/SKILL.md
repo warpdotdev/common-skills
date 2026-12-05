@@ -1,6 +1,6 @@
 ---
 name: readout
-description: Produce a polished, self-contained HTML "readout" document under ~/.readouts (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. "/readout on how github webhook events are processed" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says "write this up", "turn this into a doc/page", "make a readout", or asks for a readable, shareable document capturing findings or explaining how something works.
+description: Produce a polished, self-contained HTML "readout" document under ~/.readouts (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. "/readout on how github webhook events are processed" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says "write this up", "turn this into a doc/page", "make a readout", or asks for a readable, shareable document capturing findings or explaining how something works. Use for personal or team readouts, not customer-facing Warp documentation pages.
 ---
 
 # Readout
@@ -11,6 +11,12 @@ A readout turns an investigation into a durable HTML document someone can read w
 - **Research mode** — invoked fresh ("/readout on how github webhook events are processed in the server"): there is no conversation to mine, so the investigation itself is part of the job.
 
 Either way, invoking this skill is a **side task**. Your job as the main agent is to sharpen the scope, launch a child agent with a good brief, and get out of the way — the child does the mining/research and the writing, keeping that (often large) work out of your context window.
+
+## Scope boundary
+
+An internal HTML readout is not a customer-facing Warp documentation page. For a request to create or revise public Warp docs, use the target `warpdotdev/docs` checkout's `.agents/skills/draft_docs/SKILL.md` instead; for the interactive engineer-spec workflow, use `write-feature-docs`. Read the selected skill before proceeding, and pause that work if required docs guidance is unavailable. Do not substitute a readout for the requested docs deliverable.
+
+If "write this up" or "turn this into a doc/page" leaves the intended audience or destination unclear, ask whether the user wants a personal or team readout or a public docs change before launching a child agent. Keep the existing readout workflow for internal investigations; do not impose public-docs availability gates on an internal explanation of future behavior.
 
 ## Orchestrator workflow
 

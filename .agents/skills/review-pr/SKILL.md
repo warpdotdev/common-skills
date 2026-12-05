@@ -34,6 +34,8 @@ Before reviewing, actively check whether the consuming repository ships a compan
 
 The companion is expected to specialize this skill's commenting and testing guidance with the repository's own conventions. It may never change the output JSON schema, the severity labels, the safety rules, the evidence rules, the suggestion-block constraints, or the diff-line-annotation contract described elsewhere in this skill.
 
+For public-docs PRs in `warpdotdev/docs`, read that checkout's `.agents/skills/review-docs-pr/SKILL.md` for additional review criteria. Keep this skill's output schema, diff-line rules, and no-posting boundary.
+
 ## Diff Line Annotations
 
 The diff file uses these prefixes:
