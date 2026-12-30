@@ -40,7 +40,7 @@ Each skill lives in its own directory under `.agents/skills/`. The only required
 - `review-pr` — produces structured PR review feedback from local diff artifacts.
 - `merge-risk` — asses the risk of merging a PR from low to high.
 - `check-impl-against-spec` — compares PR implementation changes against provided spec context during review.
-- `animation-verification` — verifies and debugs UI animations, transitions, and motion frame-by-frame using `rAF` telemetry and `ffmpeg` contact sheets.
+- `interaction-verification` — verifies and debugs dynamic UI interactions (animations, navigations, clicks/disclosures, streaming) frame-by-frame using `rAF`/CLS/LoAF telemetry and `ffmpeg` anomaly contact sheets.
 
 ### Factory workflow
 
