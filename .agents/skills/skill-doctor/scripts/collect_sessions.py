@@ -1479,7 +1479,8 @@ def render_transcript(meta, stats, skills_used, entries) -> str:
         omitted = len(entries) - TRANSCRIPT_HEAD - TRANSCRIPT_TAIL
         shown = entries[:TRANSCRIPT_HEAD] + [("note", f"[... {omitted} entries omitted ...]")] + entries[-TRANSCRIPT_TAIL:]
     for role, text in shown:
-        lines.append(f"[{role}] {text}")
+        # Indent continuation lines so content cannot pose as a new entry.
+        lines.append("\n    ".join(f"[{role}] {text}".splitlines()))
         lines.append("")
     return "\n".join(lines)
 
